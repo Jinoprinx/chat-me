@@ -131,7 +131,7 @@ export default function Chat() {
             <form onSubmit={onSubmit} className="mt-4">
               <div className="join w-full">
                 <input
-                  className="input input-bordered join-item w-full"
+                  className="input text-white input-bordered join-item w-full"
                   type="text"
                   placeholder="Type your message…"
                   value={input}

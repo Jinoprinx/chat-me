@@ -5,7 +5,7 @@ import { Poppins } from 'next/font/google'
 const poppins = Poppins({ subsets: ['latin'], weight: ['400', '600', '800'] })
 
 export const metadata = {
-  title: 'chat-pti',
+  title: 'Chat-PTI',
   description: 'Your PTI assistant for students, lecturers, and visitors',
 }
 

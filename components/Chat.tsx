@@ -48,23 +48,35 @@ export default function Chat() {
     setLoading(true)
 
     try {
-      const res = await fetch(process.env.N8N_WEBHOOK_URL!, {
+      ///////////////////////////////
+        // POST to webhook URL
+  // const response = await fetch('YOUR_N8N_WEBHOOK_URL/school-chat', {        
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify({
+  //     query: userMessage,
+  //     sessionId: sessionId,
+  //     userId: userId
+  //   })
+  // });
+  ///////////////////////////////////
+      const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           sessionId,
           messages: [...messages, userMsg].map(({ role, content }) => ({ role, content })),
         }),
-      })
+      });
 
       if (!res.ok) {
         throw new Error(`Request failed: ${res.status}`)
       }
 
       const data = await res.json()
-      const replyText = typeof data?.reply === 'string'
-        ? data.reply
-        : (data?.data?.reply ?? 'Sorry, I couldn’t parse the response.')
+      const replyText = typeof data?.response === 'string'
+        ? data.response
+        : (data?.data?.response ?? 'Sorry, I couldn’t parse the response.')
 
       const aiMsg: ChatMessage = { id: crypto.randomUUID(), role: 'assistant', content: replyText }
       setMessages((m) => [...m, aiMsg])

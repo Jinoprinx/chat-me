@@ -1,22 +1,22 @@
 // app/api/chat/route.ts
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
 
-    if (!process.env.N8N_WEBHOOK_URL) {
+    if (!process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL) {
       return NextResponse.json(
         { error: 'Missing N8N_WEBHOOK_URL' },
         { status: 500 }
       )
     }
 
-    const res = await fetch(process.env.N8N_WEBHOOK_URL, {
+    const res = await fetch(process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        ...(process.env.N8N_API_KEY ? { Authorization: `Bearer ${process.env.N8N_API_KEY}` } : {}),
+        ...(process.env.N8N_API_KEY ? { 'N8N_API_KEY': process.env.N8N_API_KEY } : {}),
       },
       body: JSON.stringify({
         sessionId: body.sessionId,
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     if (!res.ok) {
       const text = await res.text()
       return NextResponse.json(
-        { error: 'n8n error', details: text },
+        { error: "Sorry, I couldn't process that right now. Please try again.", details: text },
         { status: 502 }
       )
     }

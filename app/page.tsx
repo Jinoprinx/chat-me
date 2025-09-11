@@ -10,7 +10,7 @@ export default function Page() {
         <Chat />
       </div>
       <footer className="mt-16 border-t border-base-300">
-        <div className="container mx-auto px-4 py-6 text-sm text-base-400">
+        <div className="container  mx-auto px-4 py-6 text-sm text-base-400">
           © {new Date().getFullYear()} chat-pti
         </div>
       </footer>

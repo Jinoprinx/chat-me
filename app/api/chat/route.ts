@@ -5,14 +5,14 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json()
 
-    if (!process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL) {
+    if (!process.env.N8N_WEBHOOK_URL) {
       return NextResponse.json(
         { error: 'Missing N8N_WEBHOOK_URL' },
         { status: 500 }
       )
     }
 
-    const res = await fetch(process.env.NEXT_PUBLIC_N8N_WEBHOOK_URL, {
+    const res = await fetch(process.env.N8N_WEBHOOK_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

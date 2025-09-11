@@ -48,18 +48,6 @@ export default function Chat() {
     setLoading(true)
 
     try {
-      ///////////////////////////////
-        // POST to webhook URL
-  // const response = await fetch('YOUR_N8N_WEBHOOK_URL/school-chat', {        
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify({
-  //     query: userMessage,
-  //     sessionId: sessionId,
-  //     userId: userId
-  //   })
-  // });
-  ///////////////////////////////////
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
